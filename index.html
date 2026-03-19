@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>INSTI 2 Midterm Reviewer | Safety Standards</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2d3748;
+      line-height: 1.6;
+      padding-bottom: 2rem;
+    }
+    .quiz-container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    .start-screen, .result-screen {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+    }
+    .question-block {
+      margin-bottom: 1.8rem;
+      padding: 1.3rem;
+      background: #f8fafc;
+      border-radius: 12px;
+      border-left: 4px solid #3182ce;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: all 0.25s ease;
+    }
+    .question-block:hover {
+      transform: translateX(4px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .question-number {
+      font-weight: 700;
+      color: #2c5282;
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+    .question-text {
+      font-size: 1.12rem;
+      margin-bottom: 1.1rem;
+      color: #1a202c;
+      line-height: 1.5;
+    }
+    .form-check {
+      margin-bottom: 0.75rem;
+      padding-left: 2.4rem;
+    }
+    .form-check-input {
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+    .form-check-label {
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .form-check:hover .form-check-label {
+      color: #2b6cb0;
+    }
+    .explanation {
+      background: #ebf4ff;
+      border-left: 4px solid #3182ce;
+      padding: 1rem 1.3rem;
+      margin-top: 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #2d3748;
+    }
+    .explanation strong {
+      color: #1a365d;
+    }
+    .correct { 
+      color: #27ae60; 
+      font-weight: 600;
+      font-size: 1.08rem;
+    }
+    .wrong { 
+      color: #e74c3c; 
+      text-decoration: line-through;
+      font-size: 1.05rem;
+    }
+    .highlight-correct { 
+      background-color: #d5f4e6; 
+      padding: 0.35rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #229954;
+      display: inline-block;
+      margin-top: 0.4rem;
+    }
+    .highlight-wrong { 
+      background-color: #fadbd8; 
+      padding: 0.35rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #c0392b;
+      display: inline-block;
+      margin-top: 0.4rem;
+    }
+    .btn-safety {
+      background: linear-gradient(to right, #2c5282, #1a365d);
+      border: none;
+      padding: 0.85rem 2.1rem;
+      font-size: 1.18rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(44, 82, 130, 0.35);
+      transition: all 0.3s ease;
+    }
+    .btn-safety:hover {
+      background: linear-gradient(to right, #1a365d, #2c5282);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(44, 82, 130, 0.45);
+    }
+    .btn-submit {
+      background: linear-gradient(to right, #27ae60, #219653);
+      border: none;
+      padding: 0.85rem 2.1rem;
+      font-size: 1.18rem;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(39, 174, 96, 0.35);
+      transition: all 0.3s ease;
+    }
+    .btn-submit:hover {
+      background: linear-gradient(to right, #219653, #27ae60);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(39, 174, 96, 0.45);
+    }
+    .btn-restart {
+      border: 2px solid #2c5282;
+      color: #2c5282;
+      padding: 0.8rem 2rem;
+      font-size: 1.12rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+    }
+    .btn-restart:hover {
+      background: #2c5282;
+      color: white;
+      transform: translateY(-2px);
+    }
+    h1 {
+      color: #1a365d;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+    .subtitle {
+      color: #4a5568;
+      font-size: 1.25rem;
+      margin-bottom: 1.8rem;
+      font-weight: 500;
+    }
+    .safety-badge {
+      background: linear-gradient(to right, #2c5282, #1a365d);
+      color: white;
+      display: inline-block;
+      padding: 0.45rem 1.3rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+    .progress {
+      height: 10px;
+      margin-bottom: 2rem;
+      border-radius: 10px;
+      background: #e2e8f0;
+    }
+    .progress-bar {
+      background: linear-gradient(to right, #2c5282, #1a365d);
+      border-radius: 10px;
+    }
+    .score-display {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #2c5282;
+      margin: 1.4rem 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    .score-message {
+      font-size: 1.3rem;
+      margin-bottom: 1.8rem;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      background: #ebf4ff;
+      color: #1a365d;
+      font-weight: 500;
+    }
+    .module-tag {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #2c5282;
+      padding: 0.25rem 0.9rem;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    @media (max-width: 768px) {
+      .quiz-container {
+        padding: 1.4rem;
+        margin: 1rem;
+      }
+      .question-text {
+        font-size: 1.02rem;
+      }
+      .form-check-label {
+        font-size: 0.98rem;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .subtitle {
+        font-size: 1.1rem;
+      }
+      .score-display {
+        font-size: 2.1rem;
+      }
+      .safety-badge {
+        font-size: 0.95rem;
+        padding: 0.4rem 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Start Screen -->
+  <div id="startScreen" class="start-screen">
+    <div class="safety-badge">Safety Standards Reviewer</div>
+    <h1>INSTI 2 Midterm Quiz</h1>
+    <p class="subtitle">50 Questions on SOGIE, Human Sexuality & Digital Safety</p>
+    <div class="alert alert-info mb-4">
+      <strong>💡 Safety Reminder:</strong> Understanding SOGIE respect and fake news literacy creates safer spaces online and offline—for you and everyone around you.
+    </div>
+    <button id="startBtn" class="btn btn-safety btn-lg">Start Review</button>
+    <div class="mt-4 text-muted small">
+      <p>Covering Modules 4–7: SOGIE, Human Sexuality, Issues in Sexuality, Social Media Ethics</p>
+    </div>
+  </div>
+
+  <!-- Quiz Form (Hidden Initially) -->
+  <div id="quizForm" class="quiz-container d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">Safety Standards Quiz</h3>
+      <span id="questionCounter" class="badge bg-primary rounded-pill px-3 py-2">1/50</span>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" role="progressbar" style="width: 0%" id="progressBar"></div>
+    </div>
+    <form id="quiz">
+      <!-- Questions injected by JS -->
+    </form>
+    <div class="text-center mt-4">
+      <button type="button" id="submitBtn" class="btn btn-submit btn-lg">Submit Answers</button>
+    </div>
+  </div>
+
+  <!-- Results Screen -->
+  <div id="resultScreen" class="result-screen d-none">
+    <h2 class="mb-2">Review Complete</h2>
+    <div class="score-message">
+      Your understanding of safety standards helps build respectful, truthful communities.
+    </div>
+    <div id="scoreBadge" class="score-display">You scored 0/50</div>
+    <div id="scoreFeedback" class="alert mb-4"></div>
+    <div class="mb-4">
+      <strong>Review your answers below:</strong>
+    </div>
+    <div id="resultsDetail"></div>
+    <button id="restartBtn" class="btn btn-restart mt-4 px-5">Review Again</button>
+  </div>
+</div>
+
+<!-- Bootstrap + JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ======================
+// 50 QUESTIONS (Modules 4-7)
+// ======================
+
+const questions = [
+  // Module 4/5: Sex, Gender, SOGIE
+  { q: "What term refers to a person's biological and physiological characteristics at birth?", choices: ["Gender", "Sex", "Sexual Orientation", "Gender Identity"], answer: 1, explanation: "Why is 'Sex' correct? Because sex refers to physical traits like chromosomes (XX/XY), hormones, and anatomy assigned at birth—not how you feel inside or who you love." },
+  { q: "Which of the following is an example of a biological characteristic used to assign sex at birth?", choices: ["Career choice", "Self-concept", "Chromosomes (XX, XY)", "Social expectations"], answer: 2, explanation: "Why chromosomes? Because doctors use physical markers like XX (female) or XY (male) chromosomes—not personality or job choices—to assign sex when a baby is born." },
+  { q: "Gender is defined as a person’s self-concept and identity influenced by:", choices: ["Biological traits only", "Society and culture", "Hormonal levels", "Genetic makeup"], answer: 1, explanation: "Why society and culture? Because gender isn't biology—it's shaped by family, media, religion, and social norms about how 'men' and 'women' should act." },
+  { q: "In many societies, which career is a common gender role encouraged for women?", choices: ["Engineering", "Auto-mechanics", "Nursing", "Construction"], answer: 2, explanation: "Why nursing? Because society often pushes women toward 'caring' jobs and men toward 'technical' jobs—but these are social expectations, not biological limits." },
+  { q: "Gender is considered 'hierarchical' because it often:", choices: ["Involves interactions between men and women", "Places men in dominant positions over women", "Is determined by biological genitals", "Remains the same across all cultures"], answer: 1, explanation: "Why hierarchical? Because in many societies, men hold more power in families, workplaces, and government—making gender unequal, not just different." },
+  { q: "Which of these is a common gender stereotype for men?", choices: ["Being weak and emotional", "Being natural nurturers", "Being natural leaders and decision-makers", "Being better suited for teaching"], answer: 2, explanation: "Why 'natural leaders'? Because society often expects men to be strong, logical bosses—but these traits aren't born; they're taught by culture." },
+  { q: "What factors help shape gender roles over time?", choices: ["Only biological limitations", "Culture, religion, and social class", "Chromosomes and gonads", "Physical traits assigned at birth"], answer: 1, explanation: "Why culture/religion/class? Because what's 'normal' for men/women changes across places and generations—proving gender is learned, not fixed." },
+  { q: "What is a potential negative effect of strict gender roles on men?", choices: ["Exploitation in the garment industry", "Pressure to be strong and unemotional", "Marginalization in the electronics industry", "Increased freedom to express feelings"], answer: 1, explanation: "Why pressure to be unemotional? Because 'real men don't cry' expectations harm mental health—men suffer silently instead of seeking help." },
+  { q: "According to the sources, sexual orientation answers which question?", choices: ["'How do I see myself?'", "'Who am I attracted to?'", "'How do I express myself?'", "'What was I assigned at birth?'"], answer: 1, explanation: "Why 'Who am I attracted to?' Because sexual orientation is about emotional/sexual attraction—not your gender identity or how you dress." },
+  { q: "A person who experiences little or no sexual attraction is referred to as:", choices: ["Bisexual", "Asexual", "Pansexual", "Homosexual"], answer: 1, explanation: "Why asexual? Because asexuality means little or no sexual attraction to others—it's a valid orientation, not a 'lack' of something." },
+  
+  // SOGIE Concepts
+  { q: "Gender identity refers to a person’s:", choices: ["Internal sense of self as male, female, both, or neither", "Emotional attraction to the opposite sex", "External expression through clothing and hairstyle", "Biological sex assigned at birth"], answer: 0, explanation: "Why internal sense? Because gender identity is how you see yourself inside—separate from your body or who you love. A trans woman may be assigned male at birth but know she's female inside." },
+  { q: "Which of the following is a way a person might show their 'Gender Expression'?", choices: ["Through their internal sense of self", "Through their chromosomes", "Through their hairstyle, behavior, and appearance", "Through their sexual attraction to others"], answer: 2, explanation: "Why hairstyle/appearance? Because expression is how you show your gender to the world—through clothes, voice, gestures—not your private feelings." },
+  { q: "In the acronym SOGIE, what does the 'E' stand for?", choices: ["Equality", "Evaluation", "Expression", "Environment"], answer: 2, explanation: "Why Expression? Because SOGIE = Sexual Orientation, Gender Identity, and Expression—three parts of how we experience gender and attraction." },
+  { q: "In the precolonial Philippines, who were the respected spiritual leaders that included men dressed as women?", choices: ["Spanish colonizers", "Babaylans", "Trans Pinays", "Patriarchs"], answer: 1, explanation: "Why Babaylans? Because they were honored spiritual guides—some were men who dressed as women—showing precolonial acceptance of gender diversity." },
+  { q: "How did the Spanish colonial period affect Filipino views on gender?", choices: ["It promoted gender equality", "It introduced Western biomedical views of sickness", "It made patriarchal values and strict male/female roles dominant", "It encouraged the rise of the beauty industry"], answer: 2, explanation: "Why patriarchal values? Because Spanish Catholicism taught that men should lead and women obey—replacing indigenous respect for gender diversity with shame." },
+  { q: "During the American colonial period, homosexuality was often viewed as:", choices: ["A respected spiritual identity", "A medical condition or 'pathological' identity", "A form of national liberation", "A requirement for the beauty industry"], answer: 1, explanation: "Why a medical condition? Because Western psychiatry labeled homosexuality as 'sick'—not sin—but still treated it as something to 'fix'." },
+  { q: "Which group in 1992 recognized the right to choose one’s gender, intensifying LGBT activism?", choices: ["The Spanish Government", "The American Medical Association", "The Communist Party of the Philippines (CPP)", "The Philippine beauty industry"], answer: 2, explanation: "Why CPP? Because in 1992, the Communist Party formally supported gender self-determination—giving legitimacy to LGBTQ+ rights movements." },
+  
+  // Premarital Sex (Module 6)
+  { q: "Premarital sex is defined as voluntary sexual intercourse between:", choices: ["People who are legally married", "People who are not married", "People in rural areas only", "Adolescents under 18 only"], answer: 1, explanation: "Why 'not married'? Because premarital means 'before marriage'—regardless of age, location, or gender." },
+  { q: "Societies that are highly industrialized and urbanized tend to be more _______ regarding sex.", choices: ["Restrictive", "Conservative", "Permissive", "Traditional"], answer: 2, explanation: "Why permissive? Because cities have more media exposure, less family supervision, and diverse values—making sex outside marriage more accepted." },
+  { q: "Why is premarital sex often more prevalent in urban areas like Metro Manila?", choices: ["Heavy pressure to conform to traditional norms", "Diffusion of values of tolerance through mass media", "Lack of interaction outside the home", "High value placed on virginity"], answer: 1, explanation: "Why media diffusion? Because TV, internet, and ads spread open attitudes about sex—especially where families have less control over youth." },
+  { q: "In conservative rural areas, what is still 'highly valued' regarding women?", choices: ["Career independence", "Industrial skills", "Virginity", "Political activism"], answer: 2, explanation: "Why virginity? Because rural communities often tie a woman's worth to 'purity' before marriage—while men face no such expectation." },
+  { q: "What double standard exists in traditional views of premarital sex?", choices: ["Women have nothing to lose", "Men's experience is tolerated or expected, while women's is restricted", "Men are referred to as 'second hand'", "Women are encouraged to have 'experience' before marriage"], answer: 1, explanation: "Why this double standard? Because society says 'boys will be boys' but shames women for the same behavior—showing unequal treatment." },
+  { q: "Which of the following is listed as a consequence of premarital sex in the module?", choices: ["Enhanced academic performance", "Improved family support", "Sexually Transmitted Infections", "Stronger future commitment"], answer: 2, explanation: "Why STIs? Because unprotected sex risks infections—making education about consent and protection a safety standard." },
+  { q: "According to research mentioned in the module, young people today hold ______ attitudes toward sex than their parents.", choices: ["More liberal", "More conservative", "More prudish", "Identical"], answer: 0, explanation: "Why more liberal? Because youth today are less fearful about dating, kissing, and discussing sex—thanks to media and changing norms." },
+  { q: "The module suggests that young people may engage in intimate behavior partly due to:", choices: ["Strict parental control", "The absence of chaperons", "Fear of future commitment", "Adherence to traditional norms"], answer: 1, explanation: "Why no chaperons? Because modern dating often happens without adult supervision—giving couples privacy but also requiring personal responsibility." },
+  
+  // Homosexuality & Treatment (Module 6)
+  { q: "In the Philippine society described, how is 'homosexuality' often confused?", choices: ["As a biological trait rather than a social one", "Between the activity (homosexuality) and the person (homosexual)", "With premarital sex", "With transgenderism only"], answer: 1, explanation: "Why confused? Because people mix up the behavior (homosexuality) with the person (a gay man)—leading to unfair labeling and stigma." },
+  { q: "With the birth of modern psychiatry, homosexuality came to be viewed more as a:", choices: ["Sin", "Sickness", "Criminal act", "Spiritual gift"], answer: 1, explanation: "Why sickness? Because early psychiatrists studied only troubled patients—concluding homosexuality was 'pathological' without studying happy, healthy gay people." },
+  { q: "One theory mentioned suggests that homosexuality may be caused by disorders in:", choices: ["Genetic coding", "Family relationships (e.g., between parent and child)", "Diet and nutrition", "Urbanization and industrialization"], answer: 1, explanation: "Why family relationships? Because outdated theories blamed 'dominant mothers' or 'absent fathers'—ignoring that most kids with these experiences aren't gay." },
+  { q: "What is a necessary condition for psychotherapy to be effective for a homosexual individual?", choices: ["They must be under 18", "They must be strongly motivated to overcome the problem", "They must live in a rural area", "They must have no family support"], answer: 1, explanation: "Why motivation? Because therapy only 'works' if the person wants to change—but being gay isn't a problem to fix. Modern ethics rejects conversion therapy." },
+  { q: "Which form of therapy helps the homosexual focus on social and interpersonal relationships in a mixed session?", choices: ["Individual Counseling", "Ritualist therapy", "Group Therapy", "Physical therapy"], answer: 2, explanation: "Why group therapy? Because it lets people practice relating to others—but today we know being gay isn't a 'relating problem' needing therapy." },
+  
+  // Harmful Sexual Behavior (Module 6)
+  { q: "Hackett defines Harmful Sexual Behavior (HSB) as behaviors expressed by those under the age of:", choices: ["21", "18", "15", "12"], answer: 1, explanation: "Why under 18? Because HSB refers to children/teens acting out sexually in ways that harm others—requiring education, not punishment." },
+  { q: "Which of the following is an example of Harmful Sexual Behavior (HSB)?", choices: ["Consensual dating", "Sharing sexual images without consent", "Holding hands in public", "Married couples having intercourse"], answer: 1, explanation: "Why non-consensual image sharing? Because it violates privacy and trust—making it harmful even if no physical contact occurs." },
+  { q: "What is a sign that may indicate harmful sexual behavior in a young person?", choices: ["Studying with peers", "Taking younger children to 'secret' places for 'special' games", "Respecting a child's refusal to hug", "Using age-appropriate language"], answer: 1, explanation: "Why 'secret games'? Because isolating younger kids for sexual play shows boundary violations—adults must intervene early to protect all children." },
+  { q: "What is the first step in the four-step pathway for staff regarding HSB?", choices: ["Report to Lead", "Assess & Plan", "Spot Signs", "Support & Educate"], answer: 2, explanation: "Why 'Spot Signs'? Because safety starts with noticing warning behaviors early—before harm escalates." },
+  
+  // Social Media & Fake News (Module 7)
+  { q: "How does Merriam-Webster (2018) define social media?", choices: ["Traditional printed newspapers", "Electronic communication platforms for social networking and microblogging", "One-way radio broadcasts", "Face-to-face community meetings"], answer: 1, explanation: "Why electronic platforms? Because social media lets users create communities, share content, and interact—not just receive messages like TV/radio." },
+  { q: "Melvin Mencher defines news as a 'break from a normal flow of events' and an:", choices: ["Extension of the routine", "Interruption of the expected", "Agreement between editors", "Average daily occurrence"], answer: 1, explanation: "Why 'interruption'? Because news is what's unusual—not everyday life. A flood is news; dry weather isn't." },
+  { q: "In traditional media, what is the typical role of the audience?", choices: ["Content creators", "Passive role (receivers of information)", "News managers", "Agenda-setters"], answer: 1, explanation: "Why passive? Because TV/radio/newspapers deliver one-way messages—you watch/listen but can't easily reply or shape the story." },
+  { q: "Unlike traditional media, social media allows stories to be shared:", choices: ["Slowly due to technical limitations", "Instantaneously", "Only within geographic boundaries", "Only by authorized editors"], answer: 1, explanation: "Why instantaneously? Because a post can go viral worldwide in minutes—making verification critical before sharing." },
+  { q: "What is a major achievement of social media according to the module?", choices: ["Limiting information to local issues", "Real-time information access and global awareness", "Strengthening one-way communication", "Enforcing strict geographic boundaries"], answer: 1, explanation: "Why real-time awareness? Because social media lets us see global events as they happen—connecting people across borders." },
+  { q: "The 'weaponization' of social media refers to it becoming a tool to:", choices: ["Educate all users", "Spread misleading or false news", "Verify all sources automatically", "Stop the flow of information"], answer: 1, explanation: "Why spread false news? Because bad actors use likes/shares to push lies—making media literacy a personal safety skill." },
+  { q: "Social media users often gravitate toward unverified content provided by blogs that is:", choices: ["Fact-checked", "Neutral", "Opinion-filled", "Academic"], answer: 2, explanation: "Why opinion-filled? Because emotional, one-sided content gets more clicks—even if it's not true." },
+  { q: "According to Steinberg (2017), what is 'Clickbait'?", choices: ["Information to promote a political cause", "Humorous content not intended as fact", "Sensational headlines designed to attract clicks", "Genuine information shared with false context"], answer: 2, explanation: "Why sensational headlines? Because clickbait tricks you with shocking titles ('You Won't Believe #7!') to get ad revenue—not to inform." },
+  { q: "What type of misleading news involves genuine sources being impersonated?", choices: ["Imposter Content", "Manipulated Content", "Fabricated Content", "Junk Science"], answer: 0, explanation: "Why imposter content? Because fake sites copy logos of real news outlets to trick you into trusting lies." },
+  { q: "What is 'Junk Science' in misleading news?", choices: ["Secret plots by powerful groups", "Content that promotes pseudoscience as fact", "Highly opinionated news", "100% false new content"], answer: 1, explanation: "Why pseudoscience? Because it uses fake 'studies' to sell miracle cures or fear—like 'vaccines cause autism' claims debunked by real science." },
+  { q: "What is 'Satire' in the context of misleading news?", choices: ["Information altered to deceive", "Humorous content not intended to be taken as fact", "Genuine imagery shared with false context", "Explanations invoking secret plots"], answer: 1, explanation: "Why humor not fact? Because satire (like The Onion) jokes about news—but when shared without context, people mistake jokes for truth." },
+  
+  // Media Literacy Skills (Module 7)
+  { q: "When spotting fake news, what does it mean to 'Read Beyond the Headline'?", choices: ["Checking if the author is real", "Seeing if the story is actually outrageous to get clicks", "Checking the date of the post", "Consulting a librarian"], answer: 1, explanation: "Why read beyond headlines? Because shocking titles often misrepresent the actual story—clickbait preys on emotion, not facts." },
+  { q: "Why should you 'Check the Date' when encountering news online?", choices: ["To see if the author is credible", "To ensure reposted old stories are still relevant to current events", "To find the mission of the site", "To see if it is a joke"], answer: 1, explanation: "Why check dates? Because old disaster photos get reused with new captions—making past events seem current and causing unnecessary panic." },
+  { q: "If a story is too outlandish, the module suggests you should consider if:", choices: ["It is 'Junk Science'", "It might be satire or a joke", "The author is an expert", "It is a conspiracy theory"], answer: 1, explanation: "Why satire? Because absurd claims ('Aliens landed in QC!') are often jokes—but shared seriously by people who didn't check the source." },
+  { q: "Critical Media Literacy is particularly important for users who:", choices: ["Are experts in their field", "Have not developed skills to question the validity of online information", "Only use traditional media", "Only read print newspapers"], answer: 1, explanation: "Why undeveloped skills? Because without practice questioning sources, anyone can be fooled—making media literacy a core safety skill for digital citizens." },
+  { q: "'Check Your Biases' means you should consider:", choices: ["If the author exists", "If your own beliefs could affect your judgment", "The mission of the site", "The technical limitations of the platform"], answer: 1, explanation: "Why check biases? Because we believe what fits our worldview—even if false. Asking 'Would I share this if it criticized my side?' builds truth resilience." }
+];
+
+// DOM Elements
+const startScreen = document.getElementById('startScreen');
+const quizForm = document.getElementById('quizForm');
+const resultScreen = document.getElementById('resultScreen');
+const quizEl = document.getElementById('quiz');
+const submitBtn = document.getElementById('submitBtn');
+const startBtn = document.getElementById('startBtn');
+const restartBtn = document.getElementById('restartBtn');
+const scoreDisplay = document.getElementById('scoreBadge');
+const scoreFeedback = document.getElementById('scoreFeedback');
+const resultsDetail = document.getElementById('resultsDetail');
+const progressBar = document.getElementById('progressBar');
+const questionCounter = document.getElementById('questionCounter');
+
+// Start Quiz
+startBtn.addEventListener('click', () => {
+  startScreen.classList.add('d-none');
+  quizForm.classList.remove('d-none');
+  renderQuiz();
+});
+
+// Restart Quiz
+restartBtn.addEventListener('click', () => {
+  resultScreen.classList.add('d-none');
+  startScreen.classList.remove('d-none');
+});
+
+// Render all questions
+function renderQuiz() {
+  let html = '';
+  questions.forEach((q, i) => {
+    const qNum = i + 1;
+    html += `
+      <div class="question-block">
+        <div class="question-number">Question ${qNum}</div>
+        <div class="question-text">${q.q}</div>`;
+    
+    q.choices.forEach((choice, idx) => {
+      html += `
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="q${i}" value="${idx}" id="q${i}c${idx}">
+          <label class="form-check-label" for="q${i}c${idx}">${choice}</label>
+        </div>`;
+    });
+    
+    html += '</div>';
+  });
+  quizEl.innerHTML = html;
+  updateProgress(0);
+  updateQuestionCounter(1);
+}
+
+// Update progress bar
+function updateProgress(percent) {
+  progressBar.style.width = percent + '%';
+}
+
+// Update question counter
+function updateQuestionCounter(current) {
+  questionCounter.textContent = `${current}/50`;
+}
+
+// Submit Answers
+submitBtn.addEventListener('click', () => {
+  let score = 0;
+  let resultHTML = '';
+
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    const userAnswer = selected ? parseInt(selected.value) : null;
+    const isCorrect = userAnswer === q.answer;
+
+    if (isCorrect) score++;
+
+    // Build result display
+    resultHTML += `
+      <div class="question-block">
+        <div class="question-number">Question ${i + 1}</div>
+        <div class="question-text">${q.q}</div>`;
+    
+    if (isCorrect) {
+      resultHTML += `<div class="correct">✓ Correct: ${q.choices[q.answer]}</div>`;
+    } else {
+      if (userAnswer !== null) {
+        resultHTML += `<div class="wrong">✗ Your answer: ${q.choices[userAnswer]}</div>`;
+      } else {
+        resultHTML += `<div class="wrong">✗ No answer selected</div>`;
+      }
+      resultHTML += `<div class="highlight-correct">✓ Correct answer: ${q.choices[q.answer]}</div>`;
+    }
+    
+    resultHTML += `<div class="explanation"><strong>💡 Why is this correct?</strong> ${q.explanation}</div>
+      </div>`;
+  });
+
+  // Show results
+  quizForm.classList.add('d-none');
+  resultScreen.classList.remove('d-none');
+  
+  // Display score with feedback
+  scoreDisplay.textContent = `You scored ${score}/50`;
+  
+  if (score >= 40) {
+    scoreFeedback.className = 'alert alert-success';
+    scoreFeedback.innerHTML = `<strong>Excellent!</strong> You understand safety standards for SOGIE respect and digital literacy.`;
+  } else if (score >= 30) {
+    scoreFeedback.className = 'alert alert-warning';
+    scoreFeedback.innerHTML = `<strong>Good start!</strong> Review the explanations to strengthen your safety awareness.`;
+  } else {
+    scoreFeedback.className = 'alert alert-danger';
+    scoreFeedback.innerHTML = `<strong>Keep learning!</strong> Safety standards protect everyone—review carefully to build respectful, truthful communities.`;
+  }
+  
+  resultsDetail.innerHTML = resultHTML;
+});
+
+</script>
+</body>
+</html>
